@@ -1,0 +1,144 @@
+/* =============================
+   1) الإعدادات العامة للصفحة
+============================= */
+html,body{height:100%;margin:0}
+body{
+  background:url("ptrnsec.png") repeat; /* صورة الخلفية */
+  font-family:Tahoma,Arial,sans-serif;
+  color:#fff;           /* النص أبيض */
+  font-weight:bold;     /* الخط عريض */
+}
+
+
+/* =============================
+   2) الحاوية الرئيسية (الجدول)
+============================= */
+.board{
+  position:fixed;                 /* تمركز ثابت */
+  top:50%; left:50%;
+  transform:translate(-50%,-50%); /* تمركز في المنتصف */
+  background:#10212E;             /* لون الجدول */
+  border-radius:12px;             /* زوايا ناعمة */
+  /*padding:16px;*/
+  display:grid;                   /* توزيع صفوف */
+  grid-template-rows:15% 80% 5%; /* ارتفاعات الصفوف */
+  gap:0;                          /* بدون فراغات */
+  /*border:2px solid #fff;          /* إطار الجدول مؤقت */
+}
+
+/* إطار توضيحي مؤقت للصفوف والخلايا 
+.row, .cell { border:1px solid #fff; }*/
+
+/* =============================
+   3) الصفوف والخلايا (توزيع + محاذاة)
+============================= */
+/* كل خلية تضع محتواها في الوسط عموديًا وأفقيًا */
+.row{height:100%}
+.cell{ display:grid; place-items:center; text-align:center; }
+
+/* الصفان العلوي والسفلي: ثلاثة أعمدة (يسار | فاصل | يمين) */
+.row-top,.row-bottom{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+}
+
+/* الصف الأوسط: خلية واحدة */
+.row-middle{
+  display:grid;
+  grid-template-columns:1fr;
+}
+
+/* =============================
+   4) الاستجابة بحسب الاتجاه
+============================= */
+@media (orientation:portrait){
+  .board{width:100vw;height:80vh;}
+}
+@media (orientation:landscape){
+  .board{width:80vw;height:100vh;}
+}
+
+/* دعم وحدات svh للأجهزة الحديثة */
+@supports(height:100svh){
+  @media (orientation:portrait){.board{height:80svh;}}
+  @media (orientation:landscape){.board{height:100svh;}}
+}
+
+/* =============================
+   5) صور الصف العلوي/السفلي
+============================= */
+.top-img{
+  width:auto;
+  height:70%;
+  max-height:90%;   /* تتقلص تلقائيًا حسب مساحة الصف */
+  max-width:100%;    /* تبقى ضمن حدود العرض */
+  object-fit:contain;
+  display:block;
+  margin:auto;
+}
+
+/* =============================
+   6) محتوى الصف السفلي (النصوص)
+============================= */
+.counter, .credit{
+  font-size:14px;
+  font-family:Tahoma, "Trebuchet MS", sans-serif;
+  color:#fff;
+}
+.counter{ font-weight:bold; }
+.credit { font-weight:600; }
+
+/* =============================
+   7) صندوق الأسئلة – الصف الثاني
+============================= */
+.qbox{
+  background:#24A595;    /* لون التعبئة */
+  border:2px solid #fff; /* إطار أبيض */
+  border-radius:12px;    /* زوايا مستديرة */
+  width:90%;             /* كنسبة من خلية الصف */
+  height:90%;
+  color:#fff;
+  display:flex;          /* لتوسيط المحتوى داخل الصندوق */
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  margin:0;              /* بدون هوامش إضافية */
+}
+
+/* شاشة اكتب اسمك */
+.welcome{width:100%;max-width:720px;margin:auto;display:grid;gap:16px;justify-items:center}
+.welcome-title{margin:0;line-height:1.2;text-wrap:balance;font-weight:800;font-family:Tahoma,Arial,sans-serif;font-size:clamp(22px,5.5vw,44px);color:#fff}
+.welcome-spacer{height:min(4vh,32px)}
+.start-form{width:100%;display:grid;gap:12px;justify-items:center}
+.name-input{width:min(100%,360px);padding:14px 16px;border-radius:12px;border:2px solid #fff;background:#ffffffcc;color:#0d1b24;outline:none;font-size:clamp(16px,3.2vw,24px);text-align:center}
+.name-input::placeholder{color:#237b70 !important;}
+.start-btn{width:min(100%,360px);padding:14px 16px;border-radius:12px;border:2px solid #ffffff80;background:#24A595;color:#ffffff80;font-weight:800;cursor:not-allowed;transition:transform .08s ease,opacity .2s ease}
+.start-btn:enabled{cursor:pointer;border-color:#fff;color:#fff;background:#24A595}
+.start-btn:enabled:active{transform:scale(.98)}
+.qbox{flex-direction:column}
+
+/* شاشة الأسئلة */
+.q-wrap{width:100%;max-width:100%;display:grid;gap:1.2rem;margin:auto}
+.q-title{margin:0;line-height:1.4;color:#fff;font-size:1.6rem}
+@media (min-width:600px){.q-title{font-size:1.9rem}}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:92%;margin:auto}
+.opt-btn{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:.6em;border-radius:.8em;
+  border:.15em solid #ffffff80;background:#24A595;color:#fff;font-weight:800;
+  min-height:3em;outline:none;cursor:pointer;
+  transition:none;box-shadow:none;transform:none;
+}
+.opt-btn:focus,.opt-btn:active{outline:none;box-shadow:none;transform:none}
+.opt-btn.is-selected{border-color:#fff;outline:.2em solid #fff}
+
+/* شريط التحكم أسفل الخيارات */
+.navbar{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;width:92%;margin:.6rem auto 0}
+.nav-btn{padding:.55em 1.1em;border-radius:.8em;border:.15em solid #ffffff80;background:#24A595;color:#ffffff80;font-weight:800;cursor:not-allowed;outline:none;transition:none}
+.nav-btn:enabled{cursor:pointer;border-color:#fff;color:#fff;background:#24A595}
+
+
+/* شريط التقدم بإطار أبيض واضح */
+.progress{height:.6rem;background:transparent;border:2px solid #fff;border-radius:.5rem;overflow:hidden;direction:rtl; }
+.progress>span{display:block;height:100%;width:0;background:#24A595;transition:width .25s linear}
+
